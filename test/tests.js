@@ -87,6 +87,14 @@ describe("acl", () => {
             await acl.addUserRoles("1", "member");
             await acl.addUserRoles("2", "admin");
         });
+
+        it("numeric userId: 100 => guest, 101 => member, 102 => admin", async function () {
+            const acl = new Acl(backend);
+
+            await acl.addUserRoles(100, "guest");
+            await acl.addUserRoles(101, "member");
+            await acl.addUserRoles(102, "admin");
+        });
     });
 
     describe("read User Roles", function () {
@@ -101,6 +109,20 @@ describe("acl", () => {
             assert.ok(is_in_role);
 
             is_in_role = await acl.hasRole("harry", "no role");
+            assert.ok(!is_in_role);
+        });
+
+        it("run userRoles function with numeric userId", async function () {
+            const acl = new Acl(backend);
+            await acl.addUserRoles(105, "admin");
+
+            const roles = await acl.userRoles(105);
+            assert.deepEqual(roles, ["admin"]);
+
+            let is_in_role = await acl.hasRole(105, "admin");
+            assert.ok(is_in_role);
+
+            is_in_role = await acl.hasRole(105, "no role");
             assert.ok(!is_in_role);
         });
     });
@@ -152,10 +174,16 @@ describe("acl", () => {
             await acl.addUserRoles("james", "baz");
         });
 
-        it("add them (numeric userId)", async function () {
+        it("add them (numeric userId as string)", async function () {
             const acl = new Acl(backend);
 
             await acl.addUserRoles("3", "baz");
+        });
+
+        it("add them (actual numeric userId)", async function () {
+            const acl = new Acl(backend);
+
+            await acl.addUserRoles(103, "baz");
         });
     });
 
@@ -196,9 +224,14 @@ describe("acl", () => {
             await acl.addUserRoles("suzanne", "fumanchu");
         });
 
-        it("do it (numeric userId)", async function () {
+        it("do it (numeric userId as string)", async function () {
             const acl = new Acl(backend);
             await acl.addUserRoles("4", "fumanchu");
+        });
+
+        it("do it (actual numeric userId)", async function () {
+            const acl = new Acl(backend);
+            await acl.addUserRoles(104, "fumanchu");
         });
     });
 
@@ -354,6 +387,12 @@ describe("acl", () => {
                 assert(await acl.isAllowed("4", "blogs", "get"));
             });
 
+            it("Can numeric userId=104 get blogs?", async function () {
+                const acl = new Acl(backend);
+
+                assert(await acl.isAllowed(104, "blogs", "get"));
+            });
+
             it("Can suzanne delete and put news?", async function () {
                 const acl = new Acl(backend);
 
@@ -429,6 +468,21 @@ describe("acl", () => {
 
                 assert(permissions.forums.length === 0);
                 assert(permissions.blogs.length === 0);
+            });
+
+            it("What permissions has numeric userId=103 over blogs and forums?", async function () {
+                const acl = new Acl(backend);
+
+                const permissions = await acl.allowedPermissions(103, ["blogs", "forums"]);
+
+                assert(permissions.blogs);
+                assert(permissions.forums);
+
+                assert(permissions.blogs.includes("edit"));
+                assert(permissions.blogs.includes("delete"));
+                assert(permissions.blogs.includes("view"));
+
+                assert(permissions.forums.length === 0);
             });
         });
     });

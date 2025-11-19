@@ -2,14 +2,6 @@
 
 This module provides a minimalistic ACL implementation inspired by Zend_ACL.
 
-## ⚠️ This project is looking for new maintainers ⚠️
-
-<span style="color:red">Otherwise, we plan to leave this project unmaintained. Meaning, no bugfixes, no TS fixes, no new releases, no dependency upgrades, nothing.</span>
-
-Please create an issue with a proposal to take over this git repo and the NPM access.
-
----
-
 ## Why this project exists?
 
 When you develop a website or application you will soon notice that sessions are not enough to protect all the
@@ -564,7 +556,7 @@ const acl = new ACL(
 
 ## Tests
 
-Run tests with `npm`. Requires both local databases running - MongoDB and Redis.
+Run tests with `npm`. Requires both local databases running or use docker-compose.yml - MongoDB and Redis.
 
 ```shell script
 npm test
