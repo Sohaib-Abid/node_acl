@@ -13,13 +13,13 @@ declare module "acl2" {
 
     allow(rolesPermissions: RolePermission[] | string, resources?: string | string[], permissions?: string | string[]): Promise<void>;
 
-    addUserRoles(userId: string, roles: string | string[]): Promise<void>;
+    addUserRoles(userId: string | number, roles: string | string[]): Promise<void>;
 
-    removeUserRoles(userId: string, roles: string | string[]): Promise<void>;
+    removeUserRoles(userId: string | number, roles: string | string[]): Promise<void>;
 
-    userRoles(userId: string): Promise<string[]>;
+    userRoles(userId: string | number): Promise<string[]>;
 
-    hasRole(userId: string, role: string): Promise<boolean>;
+    hasRole(userId: string | number, role: string): Promise<boolean>;
 
     addRoleParents(role: string, parents: string | string[]): Promise<void>;
 
@@ -27,7 +27,11 @@ declare module "acl2" {
 
     whatResources(roles: string | string[]): Promise<Record<string, string[]>>;
 
-    isAllowed(userId: string, resources: string | string[], permissions: string | string[]): Promise<boolean>;
+    isAllowed(userId: string | number, resources: string | string[], permissions: string | string[]): Promise<boolean>;
+
+    allowedPermissions(userId: string | number, resources: string | string[]): Promise<Record<string, string[]>>;
+
+    optimizedAllowedPermissions(userId: string | number, resources: string | string[]): Promise<Record<string, string[]>>;
 
     areAnyRolesAllowed(roles: string | string[], resources: string | string[], permissions: string | string[]): Promise<boolean>;
 
@@ -36,7 +40,7 @@ declare module "acl2" {
 
     middleware(
       numPathComponents?: number,
-      userId?: (req: any) => string,
+      userId?: (req: any) => string | number,
       actions?: string | string[]
     ): (req: any, res: any, next: (err?: any) => void) => void;
 
