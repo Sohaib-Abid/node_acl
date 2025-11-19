@@ -1,0 +1,26 @@
+services:
+  redis:
+    image: redis:6-alpine
+    container_name: acl_redis_test
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  mongodb:
+    image: mongo:6
+    container_name: acl_mongodb_test
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: acl_test
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/acl_test --quiet
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
