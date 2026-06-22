@@ -8,7 +8,7 @@
     "access",
     "node"
   ],
-  "repository": "git://github.com/flash-oss/node_acl.git",
+  "repository": "git+https://github.com/flash-oss/node_acl.git",
   "author": "https://github.com/koresar",
   "homepage": "https://github.com/flash-oss/node_acl",
   "license": "MIT",
